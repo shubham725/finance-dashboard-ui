@@ -1,0 +1,17 @@
+.chart-wrap canvas {
+  width: 100%;
+  display: block;
+}
+
+.chart-caption {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.chart-wrap {
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--app-surface-2);
+}
+

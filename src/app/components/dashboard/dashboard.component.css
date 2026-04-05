@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.stat-card {
+  min-height: 152px;
+}
+
+@media (max-width: 767px) {
+  .stat-card .stat-value {
+    font-size: 1.5rem;
+  }
+}
+

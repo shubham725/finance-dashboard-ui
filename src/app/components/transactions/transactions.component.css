@@ -1,0 +1,25 @@
+:host {
+  display: block;
+}
+
+.sortable {
+  white-space: nowrap;
+}
+
+/* Ensure our Angular-controlled modal behaves like a Bootstrap modal. */
+.modal.fade.show {
+  background: rgba(0, 0, 0, 0.01);
+}
+
+.table > :not(caption) > * > * {
+  border-color: var(--app-border);
+}
+
+.modal-content {
+  border-radius: 14px;
+}
+
+.modal-title {
+  color: var(--app-text);
+}
+

@@ -1,1 +1,401 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --app-bg: #f4f5fb;
+  --app-surface: #ffffff;
+  --app-surface-2: #f8fafc;
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+  --app-border: rgba(15, 23, 42, 0.09);
+  --app-primary: #4f46e5;
+  --app-danger: #dc2626;
+  --app-success: #16a34a;
+  --radius-panel: 18px;
+  --shadow-panel: 0 16px 40px rgba(15, 23, 42, 0.07);
+  --section-gap: 2rem;
+}
+
+body {
+  background: radial-gradient(circle at top, #e5e7ff 0, #f4f5fb 40%, #f4f5fb 100%);
+  color: var(--app-text);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* —— Layout & typography (modern app shell) —— */
+
+.ui-app-main {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ui-page-head {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.ui-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+
+.ui-page-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--app-text);
+}
+
+.ui-lead {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--app-muted);
+}
+
+.ui-section {
+  margin-bottom: var(--section-gap);
+}
+
+.ui-section:last-child {
+  margin-bottom: 0;
+}
+
+.ui-section-head {
+  margin-bottom: 1.125rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.ui-section-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--app-text);
+}
+
+.ui-section-head .ui-muted {
+  margin-top: 0.35rem;
+  line-height: 1.45;
+}
+
+.stat-card .stat-hint {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* Focus rings (keyboard / a11y) */
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
+}
+
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark theme: set tokens on html so every subtree (tables, header, modals) inherits. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --app-bg: #020617;
+  --app-surface: #0b1220;
+  --app-surface-2: #101a2e;
+  --app-text: #e5e7eb;
+  --app-muted: #9ca3af;
+  --app-border: rgba(148, 163, 184, 0.25);
+
+  /* Bootstrap 5.3 — map to dark UI so .table, headings, and body text follow theme */
+  --bs-body-bg: #020617;
+  --bs-body-color: #e5e7eb;
+  --bs-emphasis-color: #f8fafc;
+  --bs-secondary-color: #94a3b8;
+  --bs-secondary-color-rgb: 148, 163, 184;
+  --bs-tertiary-color: #64748b;
+  --bs-tertiary-color-rgb: 100, 116, 139;
+  --bs-heading-color: #f8fafc;
+  --bs-border-color: rgba(148, 163, 184, 0.28);
+  --bs-border-color-translucent: rgba(148, 163, 184, 0.22);
+
+  --bs-table-color: #e5e7eb;
+  --bs-table-bg: transparent;
+  --bs-table-striped-color: #e5e7eb;
+  --bs-table-striped-bg: rgba(148, 163, 184, 0.06);
+  --bs-table-active-color: #f8fafc;
+  --bs-table-active-bg: rgba(148, 163, 184, 0.1);
+  --bs-table-hover-color: #f8fafc;
+  --bs-table-hover-bg: rgba(148, 163, 184, 0.08);
+  --bs-table-border-color: rgba(148, 163, 184, 0.22);
+
+  --bs-form-control-bg: var(--app-surface-2);
+  --bs-form-control-color: #e5e7eb;
+  --bs-form-select-bg: var(--app-surface-2);
+  --bs-form-select-color: #e5e7eb;
+}
+
+html[data-theme='dark'] body {
+  background: radial-gradient(circle at top left, #111827 0, #020617 50%, #020617 100%);
+  color: var(--app-text);
+}
+
+/* Keep body[data-theme] in sync with app (set from TypeScript) */
+body[data-theme='dark'] {
+  color: var(--app-text);
+}
+
+.app-surface {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.ui-title {
+  color: var(--app-text);
+}
+
+.ui-muted {
+  color: var(--app-muted) !important;
+}
+
+.stat-card {
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-panel);
+  background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.06), transparent 50%),
+    var(--app-surface);
+  overflow: hidden;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+  border-color: rgba(79, 70, 229, 0.4);
+}
+
+.stat-card .stat-body {
+  padding: 16px 18px;
+}
+
+.stat-card .stat-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stat-card .stat-label {
+  color: var(--app-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.badge-pill {
+  border: 1px solid var(--app-border);
+  background: transparent;
+  color: var(--app-text);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+table thead th {
+  border-color: var(--app-border);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+
+table tbody tr:hover {
+  background-color: rgba(15, 23, 42, 0.02);
+}
+
+html[data-theme='dark'] table tbody tr:hover,
+body[data-theme='dark'] table tbody tr:hover {
+  background-color: rgba(148, 163, 184, 0.06);
+}
+
+table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+table,
+.table {
+  color: var(--app-text);
+}
+
+.table tbody td,
+.table thead th {
+  background-color: transparent;
+}
+
+.table tbody td {
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  vertical-align: middle;
+}
+
+/* Ensure table copy follows theme (Bootstrap uses --bs-table-*; reinforce for td/th). */
+html[data-theme='dark'] .table,
+html[data-theme='dark'] .table tbody td,
+html[data-theme='dark'] .table thead th {
+  color: var(--bs-table-color, var(--app-text));
+  border-color: var(--app-border);
+}
+
+html[data-theme='dark'] .table thead th {
+  color: var(--app-muted);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+html[data-theme='dark'] .fw-semibold {
+  color: var(--app-text);
+}
+
+/* Bootstrap utility colors on dark backgrounds */
+html[data-theme='dark'] .text-primary {
+  color: #a5b4fc !important;
+}
+
+html[data-theme='dark'] .text-success {
+  color: #4ade80 !important;
+}
+
+html[data-theme='dark'] .text-danger {
+  color: #f87171 !important;
+}
+
+html[data-theme='dark'] .app-surface {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme='dark'] .stat-card:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+canvas {
+  max-width: 100%;
+}
+
+.chart-wrap {
+  min-height: 320px;
+}
+
+.form-label {
+  color: var(--app-muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--app-surface-2);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+.form-control::placeholder {
+  color: var(--app-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  border-color: rgba(79, 70, 229, 0.55);
+  box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.2);
+}
+
+.btn-outline-secondary {
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+.btn-outline-secondary:hover {
+  background: var(--app-surface-2);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+.badge.text-bg-success {
+  background: rgba(22, 163, 74, 0.18) !important;
+  color: #22c55e !important;
+}
+
+.badge.text-bg-danger {
+  background: rgba(220, 38, 38, 0.18) !important;
+  color: #f87171 !important;
+}
+
+.modal-content {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-text);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--app-border);
+}
+
+.btn-close {
+  filter: none;
+}
+
+html[data-theme='dark'] .btn-close,
+body[data-theme='dark'] .btn-close {
+  filter: invert(1) grayscale(100%);
+}
+
+.empty-state {
+  background: var(--app-surface-2);
+  border: 1px dashed var(--app-border);
+  border-radius: 12px;
+  color: var(--app-muted);
+}
+
+.subtle-link {
+  text-decoration: none;
+  color: inherit;
+}
+

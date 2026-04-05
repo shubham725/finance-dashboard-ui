@@ -1,0 +1,38 @@
+<div class="app-surface p-3 p-lg-4">
+  <header class="ui-section-head">
+    <p class="ui-kicker mb-1">Visualizations</p>
+    <h2 class="ui-section-title">Charts</h2>
+    <p class="ui-muted small mb-0">Monthly balance trend and spending by category (current month).</p>
+  </header>
+
+  <div class="row g-3 g-lg-4">
+    <div class="col-12 col-lg-7">
+      <p class="chart-caption ui-muted small mb-2 mb-lg-3">Balance trend · last 6 months</p>
+      <div class="chart-wrap position-relative">
+        <div
+          class="position-absolute top-0 start-0 end-0 bottom-0 d-flex align-items-center justify-content-center empty-state"
+          style="pointer-events: none"
+          *ngIf="timeModel.values.length === 0"
+        >
+          No time-series data available.
+        </div>
+        <canvas #timeChartCanvas style="height: 320px"></canvas>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <p class="chart-caption ui-muted small mb-2 mb-lg-3">Spending by category · this month</p>
+      <div class="chart-wrap position-relative">
+        <div
+          class="position-absolute top-0 start-0 end-0 bottom-0 d-flex align-items-center justify-content-center empty-state"
+          style="pointer-events: none"
+          *ngIf="categoryModel.values.length === 0"
+        >
+          No spending data available for this month.
+        </div>
+        <canvas #categoryChartCanvas style="height: 320px"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,59 @@
+<div class="container py-3 py-md-4">
+  <header class="ui-page-head">
+    <p class="ui-kicker">Overview</p>
+    <h1 class="ui-page-title">Finance Dashboard</h1>
+    <p class="ui-lead">Track balance, income, and expenses. Explore trends and manage transactions in one place.</p>
+  </header>
+
+  <section class="ui-section" aria-label="Summary">
+    <div class="row g-3 g-md-4">
+      <div class="col-12 col-md-4">
+        <div class="stat-card h-100">
+          <div class="stat-body">
+            <div class="stat-label">Total Balance</div>
+            <div class="stat-value text-primary">
+              {{ (totals$ | async)?.balance | currency: 'INR' : 'symbol' : '1.0-0' }}
+            </div>
+            <p class="stat-hint ui-muted mb-0">Income minus expenses</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="stat-card h-100">
+          <div class="stat-body">
+            <div class="stat-label">Total Income</div>
+            <div class="stat-value text-success">
+              {{ (totals$ | async)?.income | currency: 'INR' : 'symbol' : '1.0-0' }}
+            </div>
+            <p class="stat-hint ui-muted mb-0">All income transactions</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="stat-card h-100">
+          <div class="stat-body">
+            <div class="stat-label">Total Expenses</div>
+            <div class="stat-value text-danger">
+              {{ (totals$ | async)?.expenses | currency: 'INR' : 'symbol' : '1.0-0' }}
+            </div>
+            <p class="stat-hint ui-muted mb-0">All expense transactions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ui-section" aria-label="Charts">
+    <app-dashboard-charts />
+  </section>
+
+  <section class="ui-section" aria-label="Insights">
+    <app-insights />
+  </section>
+
+  <section class="ui-section" aria-label="Transactions">
+    <app-transactions />
+  </section>
+</div>

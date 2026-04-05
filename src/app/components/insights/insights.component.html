@@ -1,0 +1,62 @@
+<div class="app-surface p-3 p-lg-4">
+  <header class="ui-section-head">
+    <p class="ui-kicker mb-1">Analytics</p>
+    <h2 class="ui-section-title">Insights</h2>
+    <p class="ui-muted small mb-0">Highlights derived from your transaction history.</p>
+  </header>
+
+  <ng-container *ngIf="insights$ | async as insights; else noInsights">
+    <div class="row g-3 g-md-4">
+      <div class="col-12 col-md-4">
+        <div class="stat-card h-100">
+          <div class="stat-body">
+            <div class="stat-label">Highest Spending Category</div>
+            <ng-container *ngIf="insights.highestSpendingCategory; else noTopCategory">
+              <div class="fw-bold h4 mb-1 ui-title">{{ insights.highestSpendingCategory.category }}</div>
+              <div class="ui-muted small tabular-nums">
+                {{ insights.highestSpendingCategory.amount | currency: 'USD' : 'symbol' : '1.0-0' }}
+              </div>
+            </ng-container>
+            <ng-template #noTopCategory>
+              <div class="fw-bold h4 mb-1 ui-muted">—</div>
+              <div class="ui-muted small mb-0">No expense data for this period.</div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="stat-card h-100">
+          <div class="stat-body">
+            <div class="stat-label">Category Comparison</div>
+            <div class="fw-semibold" *ngIf="insights.categoryComparisonMessage; else none2">
+              {{ insights.categoryComparisonMessage }}
+            </div>
+            <ng-template #none2>
+              <div class="ui-muted">No category comparison available yet.</div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="stat-card h-100">
+          <div class="stat-body">
+            <div class="stat-label">Monthly Comparison</div>
+            <div class="fw-semibold" *ngIf="insights.monthlyExpenseComparison; else none3">
+              {{ formatMonthlyComparison(insights.monthlyExpenseComparison!) }}
+            </div>
+            <ng-template #none3>
+              <div class="ui-muted">Add transactions to see month-over-month changes.</div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #noInsights>
+    <div class="ui-muted">No insights yet.</div>
+  </ng-template>
+</div>
+

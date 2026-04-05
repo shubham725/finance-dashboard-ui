@@ -1,59 +1,83 @@
-# FinanceDashboardUi
+# Finance Dashboard UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+Frontend-only finance dashboard built for an **internship assignment**: summary metrics, charts, transactions with search/filter/sort, simulated **Viewer / Admin** roles, insights, and centralized state (RxJS + `localStorage`).
 
-## Development server
+## Tech stack
 
-To start a local development server, run:
+- **Angular** 20 (standalone components, routing)
+- **Bootstrap** 5 (layout + components)
+- **Chart.js** 4 (line + doughnut charts)
+- **RxJS** (`BehaviorSubject`, `combineLatest`, derived streams)
+- **TypeScript**
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Quick start
 
 ```bash
-ng generate component component-name
+cd finance-dashboard-ui
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open **http://localhost:4200/** (dev server with live reload).
+
+Production build:
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+Output: `dist/finance-dashboard-ui/`.
 
-To build the project run:
+## How this maps to the assignment
 
-```bash
-ng build
+| Requirement | Implementation |
+|-------------|----------------|
+| **Dashboard overview** | Cards: **Total Balance**, **Total Income**, **Total Expenses** (`dashboard.component` + `DataService.totals$`). |
+| **Time-based visualization** | **Line chart**: last 6 months **monthly balance** (income − expenses) via `timeSeriesChart$` + `charts.component`. |
+| **Categorical visualization** | **Doughnut chart**: **current month** expense by category via `spendingByCategoryChart$`. |
+| **Transactions** | Table: **Date**, **Amount**, **Category**, **Type**; **search**, **Income/Expense/All filter**, **click-to-sort** columns. |
+| **Role-based UI (simulated)** | Header **Role** dropdown: **Viewer** (read-only) vs **Admin** (Add + Edit modal). No backend. |
+| **Insights** | Highest spending category, category vs last month message, total expense month-over-month (`insights$`). |
+| **State management** | `DataService`: transactions, filters/sort, role, dark mode; derived observables for UI and charts. |
+| **UI / UX** | Responsive layout, empty states (“No transactions found”, chart placeholders), dark/light theming. |
+
+## Optional enhancements (included)
+
+- **Dark mode** — toggle in header; persisted in `localStorage` (`finance-dashboard:darkMode`). Theme also applied on `<html>` for consistent Bootstrap/table colors.
+- **Persistence** — transactions + role (+ dark mode) saved under `finance-dashboard:*` keys.
+- **Export** — **Export CSV** of the **currently filtered** transaction list.
+- **Animations** — light CSS transitions on surfaces/cards/theme (no heavy animation library).
+
+**Not included (optional in brief):** mock HTTP API (data is in-memory + `localStorage`); advanced grouping beyond category charts.
+
+## Project structure (high level)
+
+```text
+src/app/
+  app.ts / app.css          — shell: header (role + theme), router-outlet
+  app.routes.ts             — default route → dashboard
+  models/transaction.model.ts
+  services/data.service.ts  — state, mock data, charts/insights derivations, CSV export
+  components/
+    dashboard/              — overview cards + hosts charts, insights, transactions
+    dashboard/charts.*      — Chart.js line + doughnut
+    insights/               — insight cards
+    transactions/           — table, filters, modal add/edit
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## State management approach
 
-## Running unit tests
+- **`BehaviorSubject`** holds: transactions, query (search / type filter / sort), role, dark mode.
+- **`combineLatest` + `map`** produces `filteredTransactions$` for the table.
+- **Derived streams**: `totals$`, `timeSeriesChart$`, `spendingByCategoryChart$`, `insights$`.
+- Components subscribe via **`async` pipe** or small subscriptions where imperative (e.g. Chart.js lifecycle).
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Assumptions
 
-```bash
-ng test
-```
+- Amounts are **positive numbers**; **type** (`Income` / `Expense`) drives sign semantics in totals.
+- Dates are **ISO `yyyy-mm-dd`** strings for simple sorting and `localStorage` serialization.
+- **No backend**; suitable for demo and evaluation only.
 
-## Running end-to-end tests
+## Author / submission note
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+For reviewers: this README is the **feature and setup** summary requested in the assignment documentation criteria. If you deploy (e.g. Vercel, Netlify, GitHub Pages), add the live URL here and in your submission form.
